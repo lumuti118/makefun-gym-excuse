@@ -13,6 +13,10 @@ ENTRY_LINE = """I skipped the gym today because my left knee sounded like a bag 
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY_LINE) <= 200:
+        raise ValueError(
+            f"entry line is {len(ENTRY_LINE)} characters; bounty allows 1-200"
+        )
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     entry_path = os.path.join(output_dir, "entry.txt")
